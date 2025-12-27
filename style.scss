@@ -1,0 +1,1460 @@
+/*!
+Theme Name: coates-sowards
+Theme URI: http://underscores.me/
+Author: Underscores.me
+Author URI: http://underscores.me/
+Description: Description
+Version: 1.0.0
+Tested up to: 5.4
+Requires PHP: 5.6
+License: GNU General Public License v2 or later
+License URI: LICENSE
+Text Domain: coates-sowards
+Tags: custom-background, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready
+
+This theme, like WordPress, is licensed under the GPL.
+Use it to make something cool, have fun, and share what you've learned.
+
+coates-sowards is based on Underscores https://underscores.me/, (C) 2012-2020 Automattic, Inc.
+Underscores is distributed under the terms of the GNU GPL v2 or later.
+
+Normalizing styles have been helped along thanks to the fine work of
+Nicolas Gallagher and Jonathan Neal https://necolas.github.io/normalize.css/
+*/
+
+@import "includes/_wordpress.scss";
+
+html,
+body {
+  overflow-x: hidden;
+  width: auto;
+}
+
+body,
+.page {
+  max-width: 2000px;
+  margin: 0 auto;
+}
+
+body {
+  font-family: "Helvetica Neue", sans-serif;
+  color: #444545;
+  font-size: 18px;
+  font-weight: 200;
+}
+
+.home {
+  .entry-header {
+    display: none;
+  }
+}
+
+.entry-content {
+  margin: 0;
+  background-color: #fff;
+}
+
+h1 {
+  font-family: "Helvetica Neue", sans-serif;
+  font-weight: 400;
+  font-size: 44px;
+}
+
+.page .entry-title {
+  display: none;
+}
+
+h2,
+h3,
+h4,
+a {
+  font-family: "Helvetica Neue", sans-serif;
+}
+
+h2 {
+  font-size: 35px;
+  font-weight: 400;
+}
+
+h3 {
+  font-size: 28px;
+}
+
+h4 {
+  font-weight: 200;
+}
+
+a {
+  font-weight: 200;
+  text-decoration: none;
+}
+
+button {
+  font-family: "Helvetica Neue", sans-serif;
+  font-weight: 200;
+}
+
+li {
+  list-style: none;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+/*Navigation Styles*/
+.super-header {
+  background-color: #054172;
+  padding: 0.5rem 2rem;
+  a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: bold;
+    margin: 0;
+    font-size: 1em;
+    text-align: left;
+    &:hover {
+      color: #d2bb76;
+    }
+  }
+}
+
+.site-header {
+  position: relative;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+}
+
+/* Background gradient color of desktop and mobile Site Header / Menu Bar */
+
+.site-header,
+#wprmenu_bar,
+.site-footer {
+  background: -moz-linear-gradient(
+    21.86% -48.04% -52.73deg,
+    rgba(153, 153, 153, 1) 4.94%,
+    rgba(145, 145, 145, 1) 8.52%,
+    rgba(116, 116, 116, 1) 22.75%,
+    rgba(94, 94, 94, 1) 38.04%,
+    rgba(78, 78, 78, 1) 54.67%,
+    rgba(69, 69, 69, 1) 73.62%,
+    rgba(66, 66, 66, 1) 100%
+  );
+  background: -webkit-linear-gradient(
+    -52.73deg,
+    rgba(153, 153, 153, 1) 4.94%,
+    rgba(145, 145, 145, 1) 8.52%,
+    rgba(116, 116, 116, 1) 22.75%,
+    rgba(94, 94, 94, 1) 38.04%,
+    rgba(78, 78, 78, 1) 54.67%,
+    rgba(69, 69, 69, 1) 73.62%,
+    rgba(66, 66, 66, 1) 100%
+  );
+  background: -webkit-gradient(
+    linear,
+    21.86% -48.04%,
+    52.73% 59.52%,
+    color-stop(0.0494, rgba(153, 153, 153, 1)),
+    color-stop(0.0852, rgba(145, 145, 145, 1)),
+    color-stop(0.2275, rgba(116, 116, 116, 1)),
+    color-stop(0.3804, rgba(94, 94, 94, 1)),
+    color-stop(0.5467, rgba(78, 78, 78, 1)),
+    color-stop(0.7362, rgba(69, 69, 69, 1)),
+    color-stop(1, rgba(66, 66, 66, 1))
+  );
+  background: -o-linear-gradient(
+    -52.73deg,
+    rgba(153, 153, 153, 1) 4.94%,
+    rgba(145, 145, 145, 1) 8.52%,
+    rgba(116, 116, 116, 1) 22.75%,
+    rgba(94, 94, 94, 1) 38.04%,
+    rgba(78, 78, 78, 1) 54.67%,
+    rgba(69, 69, 69, 1) 73.62%,
+    rgba(66, 66, 66, 1) 100%
+  );
+  background: -ms-linear-gradient(
+    -52.73deg,
+    rgba(153, 153, 153, 1) 4.94%,
+    rgba(145, 145, 145, 1) 8.52%,
+    rgba(116, 116, 116, 1) 22.75%,
+    rgba(94, 94, 94, 1) 38.04%,
+    rgba(78, 78, 78, 1) 54.67%,
+    rgba(69, 69, 69, 1) 73.62%,
+    rgba(66, 66, 66, 1) 100%
+  );
+  -ms-filter: "progid:DXImageTransform.Microsoft.gradient(startColorstr='#999999', endColorstr='#424242' ,GradientType=0)";
+  background: linear-gradient(
+    142.73deg,
+    rgba(153, 153, 153, 1) 4.94%,
+    rgba(145, 145, 145, 1) 8.52%,
+    rgba(116, 116, 116, 1) 22.75%,
+    rgba(94, 94, 94, 1) 38.04%,
+    rgba(78, 78, 78, 1) 54.67%,
+    rgba(69, 69, 69, 1) 73.62%,
+    rgba(66, 66, 66, 1) 100%
+  );
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#999999',endColorstr='#424242' , GradientType=1);
+}
+
+@media only screen and (max-width: 768px) {
+  div#wprmenu_bar {
+    padding-top: 18.5px;
+    img.bar_logo {
+      width: 150px;
+      height: auto;
+    }
+    div.hamburger {
+      margin-top: -1px;
+    }
+  }
+}
+
+/* Mobile Menu Search Bar Icon */
+
+div#mg-wprm-wrap form.wpr-search-form button.wpr_submit {
+  padding: 37px 8px;
+}
+
+.site-branding > a > img {
+  width: 200px;
+  margin: 1rem 1.5rem;
+}
+
+.main-navigation {
+  width: auto;
+  margin-right: 2.5%;
+  a {
+    color: #eaeaea;
+    font-weight: bold;
+    padding: 1em;
+    font-size: 18px;
+    &:hover {
+      color: #d2bb76;
+    }
+  }
+  .menu-toggle {
+    background-color: transparent;
+    border: 1px solid #d2bb76;
+    color: #d2bb76;
+    transition: 0.4s;
+    margin: 0.5em;
+    padding: 0.6em 1em;
+    font-size: 1.5em;
+    &:hover {
+      background-color: #fff;
+      color: #3c3c3c;
+      border: 1px solid #fff;
+    }
+  }
+}
+
+/*Sub Menu Navigation Styles*/
+
+ul.sub-menu {
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+
+  li {
+    &:hover {
+      background-color: #f8f5f5;
+    }
+  }
+  @media screen and (min-width: 960px) {
+    background-color: #054172;
+    border: 1px ridge #e2dddd;
+  }
+}
+
+.main-navigation ul li:hover > ul,
+.main-navigation ul li.focus > ul {
+  right: -100px;
+}
+
+/* Mobile Menu */
+
+@media screen and (min-width: 955px) {
+  .menu-toggle {
+    display: none;
+  }
+
+  .main-navigation {
+    ul {
+      display: flex;
+    }
+  }
+  .main-navigation ul ul a {
+    width: 300px;
+    transition: 0.4s;
+    &:hover {
+      color: #054172;
+    }
+  }
+}
+
+#wprmenu_bar .bar_logo {
+  height: 45px;
+}
+
+@media screen and (max-width: 955px) {
+  #wprmenu_bar .menu_title a {
+    top: -2px;
+  }
+  .menu-mainmenu-container.toggled {
+    position: absolute;
+    background-color: #054172;
+    right: 0;
+    z-index: 1;
+    ul li {
+      display: flex;
+      flex-direction: column;
+      border-bottom: 1px solid #fff;
+      &:hover {
+        background-color: #fff;
+      }
+    }
+  }
+}
+
+.hero-image {
+  margin-bottom: 0;
+  justify-content: left;
+}
+
+.hero-text {
+  display: none;
+  @media screen and (min-width: 840px) {
+    display: inline-block;
+    margin: 1em;
+    padding: 4rem;
+    border-radius: 10px;
+    width: 70%;
+    h1 {
+      margin: 1rem 0;
+      font-size: 4rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 0;
+    }
+
+    p {
+      font-size: 1.2rem;
+      padding-bottom: 3%;
+    }
+  }
+
+  .subheading-title {
+    margin-bottom: 0;
+    line-height: 1.5;
+    font-family: "Great Vibes", cursive;
+    font-size: 40px;
+
+    @media screen and (min-width: 1040px) {
+      line-height: 0.5;
+    }
+  }
+}
+
+.hero-text-mobile {
+  background-color: #054172;
+  padding: 8%;
+  margin: 0 auto;
+  text-align: center;
+  h1 {
+    margin: 1em 0 10px;
+    font-size: 4vh;
+    color: #fff;
+  }
+  h3 {
+    font-weight: 100;
+    font-size: 18px;
+    letter-spacing: 5px;
+    margin-bottom: 0;
+    color: #fff;
+  }
+
+  h4 {
+    font-weight: 100;
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+    color: #fff;
+  }
+
+  p {
+    font-size: 18px;
+    margin: 0 3% 8%;
+    font-weight: 200;
+    color: #fff;
+    line-height: 1.2;
+  }
+  @media screen and (min-width: 1040px) {
+    display: none;
+  }
+}
+
+/* Testimonial Section Home Page Styles */
+
+.testimonials {
+  background-color: #fff;
+  padding: 0 0 3%;
+  z-index: 100;
+}
+
+.service-40-year-testimonial {
+  background-color: #333333;
+  padding: 1.5rem 3rem;
+  text-align: center;
+  img {
+    display: inline-block;
+    max-width: 450px;
+  }
+  @media screen and (min-width: 1200px) {
+    text-align: left;
+  }
+}
+
+.inner-testimonials {
+  background-color: #fff;
+  padding: 3%;
+  text-align: center;
+  h2 {
+    padding: 2rem 0;
+  }
+  @media screen and (min-width: 1040px) {
+    text-align: left;
+  }
+}
+
+.company-image {
+  padding: 0;
+  background-color: #333;
+  figure {
+    margin: 0;
+    img {
+    }
+  }
+}
+
+/* Circle Testimonial Image */
+.strong-view.wpmtst-default .wpmtst-testimonial-image img {
+  border-radius: 50px;
+}
+
+/* Services Section */
+
+.services-container {
+  justify-content: space-evenly;
+  text-align: center;
+  padding-top: 2rem;
+  h2 {
+    font-weight: bold;
+    font-size: 26px;
+  }
+  h4 {
+    font-size: 21px;
+    line-height: 1.2;
+  }
+  @media screen and (min-width: 1200px) {
+    text-align: left;
+  }
+}
+
+.service-icon {
+  display: inline-block;
+  font-size: 3rem;
+  i {
+    opacity: 25%;
+  }
+}
+
+.services-sub-heading {
+  font-family: "Great Vibes", cursive;
+  font-size: 35px;
+  line-height: 1.2;
+  padding: 0;
+  margin: 0;
+}
+
+.services-heading {
+  font-size: 26px;
+}
+
+.services-home-col-1 {
+  text-align: center;
+  margin-bottom: 5%;
+  p {
+    padding-bottom: 3%;
+  }
+
+  @media screen and (min-width: 1200px) {
+    text-align: left;
+  }
+}
+
+.service-home-card {
+  padding: 1rem 3rem;
+  p {
+    font-size: 16px;
+  }
+}
+
+/* Small Transition Sections */
+
+h2.transition-sections {
+  font-size: 16px;
+  color: #808080;
+  @media screen and (min-width: 840px) {
+    font-size: 26px;
+  }
+  @media screen and (min-width: 1040px) {
+    font-size: 36px;
+    margin: 20px 0;
+    padding: 0;
+  }
+}
+
+.two-column-container-tailor {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5%;
+  h3 {
+    color: #900e00;
+    display: inline-block;
+  }
+  div {
+    text-align: center;
+    padding: 2%;
+    p {
+      margin: 0;
+      font-family: "Great Vibes", cursive;
+      font-size: 30px;
+    }
+  }
+  i {
+    color: #900e00;
+    font-size: 4rem;
+    padding: 1rem;
+    display: block;
+  }
+  @media screen and (min-width: 1155px) {
+    flex-direction: row;
+    justify-content: space-evenly;
+  }
+}
+
+ul.locations-list-home-page {
+  text-align: center;
+  margin: 0;
+  li {
+    list-style: none;
+    display: inline-block;
+    padding: 1rem;
+    color: #900e00;
+    font-size: 26px;
+    font-weight: 700;
+  }
+}
+
+/* Leasing Section */
+
+.lease {
+  padding: 5%;
+  align-items: center;
+  background-color: #054172;
+  h2 {
+    color: #fff;
+    padding: 1% 0 0;
+  }
+  p {
+    color: #fff;
+    padding: 1% 0 2%;
+    font-family: "Great Vibes", cursive;
+    font-size: 30px;
+  }
+  @media screen and (min-width: 1040px) {
+    text-align: center;
+  }
+}
+
+.three-image-lease-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 1.5rem;
+  img {
+    border: 1px solid #eaeaea;
+    padding: 1rem;
+  }
+
+  @media screen and (min-width: 1040px) {
+    flex-direction: row;
+    justify-content: space-evenly;
+  }
+}
+
+/* About Section */
+.about-section-image {
+  text-align: center;
+  @media screen and (min-width: 1040px) {
+    padding: 0;
+  }
+  img {
+    display: inline;
+    text-align: center;
+    border: 1rem solid #d2bb76;
+    margin: 2%;
+    width: 50%;
+    @media screen and (min-width: 1200px) {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+    }
+  }
+}
+
+.about-col-2-container {
+  padding: 0;
+}
+
+.about-bar {
+  background-color: #444545;
+  color: #fff;
+  text-align: center;
+  padding: 4%;
+
+  h4 {
+    display: inline-block;
+    font-family: "Great Vibes", cursive;
+    font-size: 32px;
+    margin: 0;
+    @media screen and (min-width: 1040px) {
+      margin-right: 5%;
+    }
+  }
+}
+
+.about-content {
+  background-color: #fff;
+  padding: 5% 7%;
+  h2 {
+    color: grey;
+    padding-bottom: 3%;
+    text-align: center;
+  }
+  p {
+    padding-bottom: 3%;
+  }
+}
+
+/* Locations SECTION - HOME PAGE */
+
+.locations-section {
+  padding: 5%;
+  background-color: #eaeaea;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  p {
+    font-size: 43px;
+    margin: 0;
+    font-family: "Great Vibes", cursive;
+  }
+  h3 {
+    line-height: 1;
+    margin: 5px 0;
+  }
+}
+
+/* Featured Opportunities SECTION - HOME PAGE */
+
+.featured-opportunities {
+  background-color: #eaeaea;
+  // color: #fff;
+  padding: 5%;
+  h2 {
+    padding-bottom: 3%;
+  }
+}
+
+/* ABOUT - MANAGEMENT PROFILES PAGE */
+
+.about-title {
+  text-shadow: 2px 2px #000000;
+  font-size: 37px;
+  @media screen and(min-width: 800px) {
+    font-size: 50px;
+  }
+}
+
+.subnav {
+  padding: 1rem 2%;
+  text-align: center;
+  margin: 0;
+  font-size: 1rem;
+  color: #444545;
+  font-weight: 400;
+  a {
+    color: #900e00;
+    font-weight: 400;
+    text-decoration: none;
+    &:visited {
+      color: #900e00;
+    }
+    &:hover {
+      color: #d2bb76;
+    }
+  }
+  p {
+    margin: 0;
+  }
+  @media screen and (min-width: 1040px) {
+    font-size: 1rem;
+  }
+}
+
+.about-hr {
+  display: none;
+  @media screen and (min-width: 1040px) {
+    display: initial;
+  }
+}
+
+.about-subheading {
+  color: #900e00;
+  padding: 3rem 0 0;
+}
+
+.management-profiles {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  align-items: center;
+  padding: 5%;
+  @media screen and (min-width: 1345px) {
+    padding: 2% 0 5% 5%;
+    margin: 0 auto;
+  }
+}
+
+.leadership-container {
+  margin-bottom: 5%;
+  @media screen and (min-width: 768px) {
+    margin-bottom: 0;
+  }
+  @media screen and (min-width: 1040px) {
+    width: 35%;
+  }
+  @media screen and (min-width: 1380px) {
+    width: 33%;
+  }
+}
+
+.leadership-card {
+  padding: 0;
+  background-color: #dad8d8;
+  display: flex;
+  align-items: center;
+  width: 350px;
+  @media screen and (min-width: 650px) {
+    padding: 8%;
+    margin: 1rem auto;
+    position: relative;
+  }
+  img {
+    margin: 1rem;
+    border: 1px solid #f5f5f5;
+    box-shadow: 5px 5px 10px rgb(0 0 0 / 15%);
+    width: 150px;
+    @media screen and (min-width: 1040px) {
+      margin: 0 0 0.8rem 1rem;
+      position: absolute;
+      top: 0.8rem;
+      left: -27%;
+    }
+  }
+  h4 {
+    margin: 0.2em 0;
+  }
+}
+
+.leadership-content {
+  text-align: center;
+  padding: 3%;
+  @media screen and (min-width: 1040px) {
+    margin-left: 3em;
+    padding: 0;
+  }
+}
+
+.property-type-container {
+  background-color: #fff;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  i {
+    font-size: 2rem;
+    color: #900e00;
+  }
+  div {
+    padding: 2rem;
+  }
+  @media screen and (min-width: 500px) {
+    flex-direction: row;
+    justify-content: space-evenly;
+  }
+}
+
+/* National Tenants Section */
+
+.tenants-container {
+  h2 {
+    padding: 3% 0;
+  }
+}
+
+.tenants-container {
+  text-align: center;
+  padding: 3% 0 8%;
+}
+
+.national-lease-img-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  width: 80%;
+  margin: 0 auto;
+  img {
+    max-width: 20% !important;
+    padding: 1rem;
+  }
+}
+
+/* ABOUT - COMPANY HISTORY PAGE */
+
+.history {
+  background-color: #fff;
+  padding: 0;
+  h2 {
+    margin-bottom: 30px;
+  }
+}
+
+.history-2 {
+  padding: 0 2em 2em;
+  h2 {
+    margin-bottom: 30px;
+  }
+}
+
+.two-column-container-history {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  @media screen and (min-width: 1040px) {
+    justify-content: space-evenly;
+  }
+  .two-col-card {
+    width: 200px;
+    padding: 20px;
+    li {
+      list-style: disc;
+    }
+  }
+}
+
+/* ABOUT - QUALIFICATIONS SECTION HOME PAGE & Qualifications Page */
+
+.qualifications-subtitle {
+  text-align: center;
+  color: #fff;
+  padding: 0 1rem 1rem;
+}
+
+.qualifications-text {
+  text-align: center;
+  margin: 20px 20px 0;
+  p {
+    margin: 0;
+    padding: 1rem;
+  }
+}
+
+.accredited {
+  padding: 5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  h2 {
+    color: grey;
+    padding: 5%;
+    @media screen and (min-width: 1040px) {
+      padding: 2%;
+    }
+  }
+  img {
+    width: 150px;
+    padding: 20px;
+  }
+}
+
+.accredited-qual-page {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  h2 {
+    color: grey;
+  }
+  img {
+    width: 150px;
+    padding: 30px;
+  }
+}
+
+.full-hr {
+  margin: 0;
+}
+
+.flexbox-images {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  img {
+    width: 200px;
+  }
+  @media screen and (min-width: 1040px) {
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+  }
+}
+
+/* Small Sections of text that communicate Assurance Styles */
+.assurance-content {
+  background-color: #054172;
+  color: #fff;
+  margin: 0;
+  padding: 5% 10%;
+  text-align: center;
+  letter-spacing: 1px;
+  font-size: 1.8rem;
+  orphans: 5;
+}
+
+/* Properties Page STYLES */
+
+.properties-subheading {
+  text-align: center;
+  color: #900e00;
+  padding: 0 0 2rem;
+}
+
+.properties-container {
+  padding: 3% 2% 0 2%;
+}
+
+.properties-container {
+  .services {
+    text-align: left;
+  }
+}
+
+a.properties-view-details {
+  color: #900e00;
+  font-size: 1.5rem;
+  padding-bottom: 2%;
+  text-decoration: none;
+  &:visited {
+    color: #900e00;
+  }
+  &:hover {
+    color: #d2bb76;
+  }
+}
+
+.loopnet-properties-btn {
+  text-align: center;
+  padding: 5%;
+}
+
+/* Complete Listings Page STYLES */
+
+.complete-listings {
+  padding-bottom: 5%;
+  h2 {
+    font-size: 35px;
+    padding-bottom: 5%;
+    color: #900e00;
+    text-align: center;
+  }
+  h3 {
+    padding-bottom: 2%;
+  }
+  @media screen and (min-width: 1040px) {
+    width: 90%;
+  }
+}
+
+/* Commercial Property Management Page STYLES */
+
+.cpm-container {
+  margin: 0 auto;
+  padding: 15px;
+}
+
+/* FOOTER CTA IMAGE STYLES */
+
+.footer-img-text {
+  text-align: center;
+  p:first-of-type {
+    font-family: "Great Vibes", cursive;
+    font-size: 35px;
+  }
+  p {
+    font-size: 1.2rem;
+  }
+  h1 {
+    margin-bottom: 5px;
+  }
+  @media screen and (min-width: 1040px) {
+    padding: 30px;
+    margin: 4% 0 0;
+    text-align: left;
+  }
+}
+
+/* FOOTER STYLES */
+
+.footer-container {
+  text-align: center;
+  padding: 3%;
+  color: #fff;
+  font-weight: 300;
+  @media screen and (min-width: 1200px) {
+    text-align: left;
+  }
+  i {
+    padding: 2rem 0 0;
+    &:hover {
+      color: #d2bb76;
+    }
+  }
+  h3 {
+    font-size: 20px;
+  }
+  ul {
+    padding: 0;
+  }
+  li {
+    line-height: 2;
+  }
+  a {
+    text-decoration: none;
+    color: #fff;
+    display: block;
+    &:visited {
+      color: #fff;
+    }
+    &:hover {
+      color: #d2bb76;
+    }
+  }
+}
+
+.footer-branding {
+  img {
+    width: 250px;
+    margin: 0 auto;
+    padding: 3%;
+
+    @media screen and (min-width: 1200px) {
+      width: 200px;
+    }
+  }
+}
+.footer-col-4-icon i {
+  font-size: 2em;
+  color: #999999;
+}
+
+.site-info {
+  background-color: #054172;
+  color: #fff;
+  text-align: center;
+  padding: 10px;
+  a {
+    color: #fff;
+  }
+}
+
+/* Bootstrap Carousel STYLES */
+
+.carousel-indicators {
+  button {
+    padding: 0 1em 0.4em;
+    margin: 0 0.2rem;
+  }
+}
+
+.carousel-item {
+  img {
+    width: 1000px;
+  }
+}
+
+// Commercial Property Management Services Page
+
+.commercial-services-container {
+  padding: 0 3%;
+  justify-content: center;
+}
+
+.commercial-service-image-card {
+  min-width: 300px;
+}
+
+.service-40-year-commercial {
+  background-color: #333333;
+  padding: 20px;
+  text-align: center;
+  img {
+    width: 90%;
+    @media screen and (min-width: 1040px) {
+      width: 30%;
+    }
+  }
+}
+
+// Image Boxes
+
+.services a {
+  color: #666565;
+  text-decoration: none;
+  font-size: 1.3rem;
+  font-weight: bold;
+  &:visited {
+    color: #444545;
+  }
+  &:hover {
+    color: #900e00;
+  }
+  &:active {
+    color: #054172;
+  }
+}
+
+.service-page-container {
+  margin: 5% auto;
+  padding: 5%;
+  h3 {
+    text-align: center;
+    padding: 4% 0;
+    @media screen and (min-width: 1040px) {
+      text-align: left;
+    }
+  }
+  @media screen and (min-width: 1040px) {
+    width: 60%;
+    padding: 2% 0;
+    margin: 0 auto;
+  }
+}
+
+.card-header {
+  padding: 0;
+}
+
+.card-cont {
+  padding-bottom: 2.5%;
+}
+
+/* Services Pages STYLES */
+
+.services-section1 {
+  padding: 3% 5%;
+
+  @media screen and (min-width: 1040px) {
+    padding: 3% 0;
+  }
+}
+
+.service-col-1 {
+  padding: 1%;
+  // Font-awesome Icons
+  i {
+    padding-right: 1rem;
+  }
+  h3 {
+    padding-top: 1.5rem;
+  }
+}
+
+.service-col-2 {
+  padding: 3% 0;
+}
+
+.card-custom-header {
+  background-color: transparent;
+}
+
+.brand-blue {
+  color: #054172;
+}
+
+.blue-line {
+  display: block;
+  border-bottom: 1px solid #054172;
+  margin: 1rem 0;
+}
+
+.service-card {
+  border: 1px solid #900e00;
+  padding: 2% 2% 5%;
+  max-width: 400px;
+  p {
+    margin-bottom: 2rem;
+  }
+}
+
+.services-subheading {
+  color: #900e00;
+}
+
+/* Contact Us Page */
+
+#wpforms-submit-155 {
+  width: 250px;
+  border-radius: 10px;
+  transition: 0.4s;
+  background-color: #054172;
+  border: 1px solid #054172;
+  color: #fff;
+  font-weight: bold;
+  &:hover {
+    background-color: #fff;
+    color: #054172;
+    border: 1px solid #054172;
+  }
+}
+
+.google-map {
+  padding: 0 5% 5%;
+  margin: 0 auto;
+}
+
+.contact-us-aside {
+  p {
+    margin-bottom: 1rem;
+  }
+  a {
+    display: block;
+    margin: 5px 0;
+  }
+}
+
+// CTA Buttons
+
+.two-button-container {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: left;
+}
+
+.two-button-container-testimonial {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  margin: 1% 4%;
+}
+
+.two-button-container-about-company {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+
+.two-button-container-about-page {
+  display: flex;
+  flex-direction: column;
+  margin: 1% 4% 1% 2%;
+
+  @media screen and (min-width: 914px) {
+    flex-direction: row;
+    justify-content: left;
+  }
+  @media screen and (min-width: 1255px) {
+    margin: 0;
+  }
+}
+
+.two-button-container-footer {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+
+  @media screen and (min-width: 1040px) {
+    justify-content: left;
+    margin: 0;
+  }
+}
+
+.btn-cta {
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 10px;
+  transition: 0.4s;
+  font-weight: bold;
+  height: 60px;
+  min-width: 300px;
+  padding: 17px;
+  margin: 1%;
+}
+
+.btn-cta-footer {
+  text-align: center;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: 0.4s;
+  font-weight: bold;
+  height: 60px;
+  width: 300px;
+  padding: 17px;
+  margin: 1%;
+  @media screen and (min-width: 1040px) {
+    margin: 1% 1% 0 0;
+  }
+}
+
+.btn-solid-red {
+  background-color: #900e00;
+  border: 1px solid #900e00;
+  color: #fff;
+  &:visited {
+    color: #fff;
+  }
+  &:hover {
+    border: 2px solid #900e00;
+    background-color: #fff;
+    color: #900e00;
+  }
+}
+
+.btn-white-outline {
+  color: #fff;
+  border: 1px solid #fff;
+  background-color: transparent;
+  &:visited {
+    color: #fff;
+  }
+  &:hover {
+    background-color: #fff;
+    color: #054172;
+    border: 1px solid #054172;
+  }
+}
+
+.btn-solid-blue {
+  background-color: #054172;
+  border: 1px solid #054172;
+  color: #fff;
+  &:visited {
+    color: #fff;
+  }
+  &:hover {
+    background-color: #fff;
+    color: #054172;
+    border: 2px solid #054172;
+  }
+}
+
+.properties-cta {
+  text-align: center;
+  padding: 2rem 0 3.5rem;
+}
+
+.properties-section-cta {
+  display: block;
+  width: 250px;
+  margin: 0 auto;
+}
+
+// PROPERTIES ARCHIVE & PROPERTIES CONTENT PAGES
+
+.properties-post-container {
+  margin: 0 auto !important;
+}
+
+.properties-archive-title {
+  text-align: center;
+  color: #900e00;
+  padding: 2rem 0;
+  font-size: 2rem;
+}
+
+.property-description-container {
+  .entry-header {
+    .entry-title {
+      line-height: 1;
+      a {
+        text-decoration: none;
+        font-size: 1.5rem;
+        font-weight: 600;
+        font-family: "Helvetica Neue", sans-serif;
+        color: #444545;
+        &:hover {
+          color: #900e00;
+        }
+      }
+    }
+  }
+}
+
+.property-card-font {
+  font-family: "Helvetica Neue", sans-serif;
+  color: #444545;
+  font-size: 18px;
+  font-weight: 200;
+}
+
+.property-card-title-font {
+  font-family: "Helvetica Neue", sans-serif;
+  color: #444545;
+  font-size: 2rem;
+}
+
+.overlay {
+  position: absolute;
+  z-index: 2;
+  background: rgba(0, 0, 0, 0.5);
+  height: 100%;
+  width: 100%;
+}
+
+// Competitive Bid Procurement Page
+
+.competitive-bid-list {
+  flex-wrap: wrap;
+  @media screen and(min-width: 992px) {
+    flex-wrap: nowrap;
+  }
+}
